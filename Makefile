@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: LGPL-2.1-only
 #
 
-CFLAGS += $(shell pkg-config --cflags libdpdk) -fPIC -O3 -DALLOW_INTERNAL_API
+CFLAGS += -Idpdk-driver-sdk-shim $(shell pkg-config --cflags libdpdk) -fPIC -O3 -DALLOW_INTERNAL_API
 LDFLAGS += -Wl,--as-needed $(shell pkg-config --libs libdpdk) -lrte_bus_vdev -Wl,--version-script=vyatta-dpdk-swport.map
 LIBDIR := $(DESTDIR)/usr/lib/$(shell dpkg-architecture -qDEB_BUILD_MULTIARCH)
 INCDIR := $(DESTDIR)/usr/include/vyatta-dataplane
@@ -34,7 +34,7 @@ install: $(NAME) $(PKGCONF)
 	install -d $(INCDIR)
 	install -m 0755 $(NAME) $(LIBDIR)
 	ln -rsf $(LIBDIR)/$(NAME) $(LIBDIR)/$(SYMLINK)
-	install -m 0644 include/* $(INCDIR)
+	install -m 0644 include/* dpdk-driver-sdk-shim/*.h $(INCDIR)
 	install -m 0644 $(PKGCONF) $(LIBDIR)/pkgconfig
 
 $(PKGCONF):

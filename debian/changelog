@@ -1,3 +1,23 @@
+vyatta-dpdk-swport (0.1.28) unstable; urgency=medium
+
+  * Port to DPDK 24.11 for Debian 13 (trixie): rename renamed offload/link
+    macros (DEV_*_OFFLOAD_*, ETH_LINK_*, PKT_TX_VLAN_PKT), update
+    rx/tx_queue_release and xstats_get_names_by_id callback signatures to
+    match ethdev_driver.h, drop DEV_RX_OFFLOAD_JUMBO_FRAME (removed
+    upstream)
+  * Add explicit prototypes for fal_pkt_mark_{is,set}_framed(); resolved
+    at runtime by the dataplane process that loads this PMD, but Debian
+    13's default -Werror=implicit-function-declaration now rejects the
+    implicit declaration this always relied on
+  * Vendor the DPDK driver-SDK headers this PMD needs (ethdev_vdev.h,
+    ethdev_driver.h, bus_vdev_driver.h, dev_driver.h) under
+    dpdk-driver-sdk-shim/: Debian 13's libdpdk-dev ships with upstream's
+    default enable_driver_sdk=false, so these headers aren't packaged.
+    Install them alongside vyatta_swport.h in libvyatta-dpdk-swport-dev,
+    since that public header itself requires them.
+
+ -- Developer <developer@vyatta.com>  Fri, 07 Aug 2026 22:00:00 +0800
+
 vyatta-dpdk-swport (0.1.27) unstable; urgency=medium
 
   * Implement promiscuous and allmulti operations (Bugfix: VRVDR-53937)
